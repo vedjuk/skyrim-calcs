@@ -1,0 +1,8 @@
+{
+  "name": "skyrim-calculators",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

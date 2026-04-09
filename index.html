@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyrim Enchanting Calculator</title>
+    <meta name="description" content="Calculate precise Skyrim enchantment magnitudes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Skyrim Calcs</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">Enchanting</a>
+                <a href="#" class="nav-item disabled">Alchemy <small>(Coming Soon)</small></a>
+                <a href="#" class="nav-item disabled">Smithing <small>(Coming Soon)</small></a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Based on exact UESP formulas</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Enchanting Calculator</h1>
+                <p class="subtitle">Determine the net magnitude of your enchantments.</p>
+            </header>
+
+            <div class="calculator-grid">
+                <!-- Input Section -->
+                <section class="panel input-panel">
+                    <h3>Parameters</h3>
+                    
+                    <div class="form-group">
+                        <label for="calc-type">Item Type</label>
+                        <select id="calc-type">
+                            <option value="apparel">Apparel / Armor</option>
+                            <option value="weapon">Weapon</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enchantment-select">Enchantment <span class="tooltip" title="Select the specific enchantment to apply. Perks are automatically filtered.">ⓘ</span></label>
+                        <select id="enchantment-select">
+                            <!-- Populated dynamically by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group slider-group">
+                        <div class="slider-header">
+                            <label for="enchanting-skill">Enchanting Skill</label>
+                            <span class="value-display" id="skill-display">100</span>
+                        </div>
+                        <input type="range" id="enchanting-skill" min="15" max="100" value="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="potion-magnitude">Fortify Enchanting Potion (%)</label>
+                        <input type="number" id="potion-magnitude" value="0" min="0" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soul-gem">Soul Gem Size</label>
+                        <select id="soul-gem">
+                            <option value="1.0">Grand / Black (100%)</option>
+                            <option value="0.6666">Greater (66%)</option>
+                            <option value="0.3333">Common (33%)</option>
+                            <option value="0.1666">Lesser (16%)</option>
+                            <option value="0.0833">Petty (8%)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Perks Section -->
+                <section class="panel perks-panel">
+                    <h3>Active Perks & Effects</h3>
+
+                    <div class="form-group">
+                        <label for="enchanter-rank">Enchanter Perk (0/5)</label>
+                        <select id="enchanter-rank">
+                            <option value="0">0/5 (0%)</option>
+                            <option value="0.20">1/5 (20%)</option>
+                            <option value="0.40">2/5 (40%)</option>
+                            <option value="0.60">3/5 (60%)</option>
+                            <option value="0.80">4/5 (80%)</option>
+                            <option value="1.0" selected>5/5 (100%)</option>
+                        </select>
+                    </div>
+
+                    <div class="toggle-group">
+                        <h4>Specific Enchanting Perks</h4>
+                        <label class="toggle">
+                            <input type="checkbox" id="perk-insightful">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Insightful Enchanter (+25% Skill)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="perk-corpus">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Corpus Enchanter (+25% Health/Stam/Mag)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="perk-fire">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Fire Enchanter (+25% Fire)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="perk-frost">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Frost Enchanter (+25% Frost)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="perk-storm">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Storm Enchanter (+25% Shock)</span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group" id="destruction-perks" style="display: none;">
+                        <h4>Destruction Perks (Weapons Only)</h4>
+                        <label class="toggle">
+                            <input type="checkbox" id="dest-fire">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Augmented Flames (+50%)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="dest-frost">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Augmented Frost (+50%)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="dest-shock">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Augmented Shock (+50%)</span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <h4>Active Effects</h4>
+                        <label class="toggle">
+                            <input type="checkbox" id="effect-seeker">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Seeker of Sorcery (+10%)</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="effect-ahzidal">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Ahzidal's Genius (+10 Skill)</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group unofficial-patch-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="unofficial-patch" checked>
+                            Unofficial Skyrim Patch behavior <span class="tooltip" title="Changes how potion strength applies">ⓘ</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Result Section -->
+                <section class="panel result-panel">
+                    <h3>Result</h3>
+                    
+                    <div class="result-display">
+                        <div class="result-value" id="net-magnitude">0</div>
+                        <div class="result-label" id="net-magnitude-label">Net Magnitude</div>
+                        <div class="result-fixed-wrap" id="result-fixed-wrap" hidden>
+                            <div class="result-fixed-value" id="net-magnitude-fixed"></div>
+                            <div class="result-fixed-label" id="net-magnitude-fixed-hint"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="formula-breakdown">
+                        <h4>Formula Breakdown</h4>
+                        <div class="breakdown-grid" id="breakdown-grid">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="calculator.js"></script>
+</body>
+</html>
