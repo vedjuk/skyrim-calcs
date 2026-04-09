@@ -1,5 +1,10 @@
 # Skyrim calculators
 
+[![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-0366d6?logo=github)](https://vedjuk.github.io/skyrim-calcs/)
+[![CI](https://github.com/vedjuk/skyrim-calcs/actions/workflows/ci.yml/badge.svg)](https://github.com/vedjuk/skyrim-calcs/actions/workflows/ci.yml)
+[![License: Unlicense](https://img.shields.io/badge/License-Unlicense-blue.svg)](https://unlicense.org/)
+[![Last commit](https://img.shields.io/github/last-commit/vedjuk/skyrim-calcs)](https://github.com/vedjuk/skyrim-calcs/commits)
+
 ## Live site
 
 **[Skyrim Enchanting Calculator](https://vedjuk.github.io/skyrim-calcs/)** — live on GitHub Pages (`https://vedjuk.github.io/skyrim-calcs/`). Open it in a browser; no clone or local server required.

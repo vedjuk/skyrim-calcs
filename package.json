@@ -1,6 +1,7 @@
 {
   "name": "skyrim-calculators",
   "private": true,
+  "license": "Unlicense",
   "type": "module",
   "scripts": {
     "test": "node --test"
