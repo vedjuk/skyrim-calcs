@@ -1,5 +1,11 @@
 # Skyrim calculators
 
+## Live site
+
+**[Skyrim Enchanting Calculator](https://vedjuk.github.io/skyrim-calcs/)** — live on GitHub Pages (`https://vedjuk.github.io/skyrim-calcs/`). Open it in a browser; no clone or local server required.
+
+---
+
 A small static site with an **Enchanting** calculator for *The Elder Scrolls V: Skyrim*. You pick an enchantment, skill, perks, potions, and patch behavior; it shows the **net magnitude** and a **step-by-step formula breakdown**.
 
 The math follows [UESP: Enchanting Effects](https://en.uesp.net/wiki/Skyrim:Enchanting_Effects): skill multiplier curve, **Unofficial Patch vs vanilla** Fortify Enchanting, apparel soul-gem scaling, weapon max magnitude (soul size affects charges, not displayed max strength), integer flooring, and **Destruction perks** on elemental weapon enchantments.
